@@ -1,0 +1,41 @@
+<resources>
+    <string name="app_name">小雅影视</string>
+
+    <!-- Login -->
+    <string name="login_title">登录小雅影视</string>
+    <string name="server_url">服务器地址</string>
+    <string name="server_url_hint">http://192.168.1.90:5678</string>
+    <string name="username">用户名</string>
+    <string name="password">密码</string>
+    <string name="login">登录</string>
+    <string name="login_error">登录失败，请检查服务器地址和账号</string>
+    <string name="logout">退出登录</string>
+
+    <!-- Home -->
+    <string name="home_title">分类</string>
+    <string name="loading">加载中…</string>
+    <string name="empty_folder">该目录为空</string>
+    <string name="retry">重试</string>
+
+    <!-- Browse -->
+    <string name="folder_root">首页</string>
+    <string name="unknown">未知</string>
+    <string name="file_type_folder">文件夹</string>
+    <string name="file_type_video">视频</string>
+    <string name="open_folder">打开文件夹</string>
+    <string name="play_video">播放视频</string>
+
+    <!-- Player -->
+    <string name="loading_video">视频加载中…</string>
+    <string name="player_error">播放出错</string>
+    <string name="play">播放</string>
+    <string name="pause">暂停</string>
+    <string name="back">返回</string>
+    <string name="resume_playback">继续播放</string>
+    <string name="start_from_beginning">从头播放</string>
+
+    <!-- Error -->
+    <string name="error_network">网络连接失败</string>
+    <string name="error_unauthorized">登录已过期，请重新登录</string>
+    <string name="error_unknown">未知错误</string>
+</resources>
