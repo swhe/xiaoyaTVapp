@@ -19,6 +19,7 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Folder
 import androidx.compose.material.icons.filled.Logout
 import androidx.compose.material.icons.filled.Refresh
+import androidx.compose.material.icons.filled.BugReport
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
@@ -41,6 +42,7 @@ import com.xiaoya.alisttv.data.model.FileInfo
 fun HomeScreen(
     onCategoryClick: (String) -> Unit,
     onLogout: () -> Unit,
+    onOpenDevLog: () -> Unit = {},
     viewModel: HomeViewModel = hiltViewModel()
 ) {
     val state by viewModel.uiState.collectAsStateWithLifecycle()
@@ -69,6 +71,12 @@ fun HomeScreen(
                 Icon(Icons.Default.Logout, contentDescription = "退出登录")
                 Box(modifier = Modifier.size(8.dp))
                 Text("退出登录")
+            }
+            Box(modifier = Modifier.size(8.dp))
+            Button(onClick = onOpenDevLog) {
+                Icon(Icons.Default.BugReport, contentDescription = "开发者日志")
+                Box(modifier = Modifier.size(8.dp))
+                Text("日志")
             }
         }
 

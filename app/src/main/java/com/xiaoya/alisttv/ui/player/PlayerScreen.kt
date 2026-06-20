@@ -75,6 +75,7 @@ fun PlayerScreen(
                 ErrorOverlay(
                     title = "播放失败",
                     message = s.message,
+                    path = s.path,
                     onBack = onBack
                 )
             }
@@ -105,7 +106,7 @@ fun PlayerScreen(
 }
 
 @Composable
-private fun ErrorOverlay(title: String, message: String, onBack: () -> Unit) {
+private fun ErrorOverlay(title: String, message: String, path: String, onBack: () -> Unit) {
     Box(modifier = Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
         Column(horizontalAlignment = Alignment.CenterHorizontally) {
             Icon(
@@ -119,8 +120,18 @@ private fun ErrorOverlay(title: String, message: String, onBack: () -> Unit) {
                 text = message,
                 color = Color(0xB3FFFFFF),
                 fontSize = 16.sp,
-                modifier = Modifier.padding(top = 8.dp, bottom = 24.dp)
+                modifier = Modifier.padding(top = 8.dp, bottom = 8.dp)
             )
+            if (path.isNotEmpty()) {
+                Text(
+                    text = "path=[$path]",
+                    color = Color(0xFFB0B0B0),
+                    fontSize = 12.sp,
+                    modifier = Modifier.padding(bottom = 24.dp)
+                )
+            } else {
+                Spacer(modifier = Modifier.padding(bottom = 24.dp))
+            }
             Button(onClick = onBack) {
                 Icon(Icons.Default.ArrowBack, contentDescription = null)
                 Spacer(modifier = Modifier.width(4.dp))

@@ -27,7 +27,7 @@ object SubtitleLoader {
         videoPath: String,
         getUrl: suspend (String) -> String?
     ): List<MediaItem.SubtitleConfiguration> {
-        if (detail.related.isEmpty()) return emptyList()
+        if (detail.related.isNullOrEmpty()) return emptyList()
 
         val videoBaseName = stripExtension(fileNameOf(videoPath))
         val videoDir = directoryOf(videoPath)
@@ -35,7 +35,7 @@ object SubtitleLoader {
 
         val subtitles = mutableListOf<MediaItem.SubtitleConfiguration>()
 
-        for (related in detail.related) {
+        for (related in detail.related ?: emptyList()) {
             if (related.isDirectory) continue
 
             val relatedBaseName = stripExtension(related.name)

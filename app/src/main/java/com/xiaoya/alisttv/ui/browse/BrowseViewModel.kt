@@ -57,14 +57,14 @@ class BrowseViewModel @Inject constructor(
             fileRepository.listFiles(currentPath, page = 1, perPage = pageSize)
                 .onSuccess { data ->
                     allItems.clear()
-                    allItems.addAll(data.content)
+                    allItems.addAll(data.content ?: emptyList())
                     // 排序：目录在前，然后按名称
                     val sorted = sortItems(allItems)
                     _uiState.value = BrowseUiState.Success(
                         path = currentPath,
                         items = sorted,
                         total = data.total,
-                        hasMore = data.content.size < data.total
+                        hasMore = (data.content?.size ?: 0) < data.total
                     )
                 }
                 .onFailure { e ->
@@ -80,7 +80,7 @@ class BrowseViewModel @Inject constructor(
         viewModelScope.launch {
             fileRepository.listFiles(currentPath, page = currentPage, perPage = pageSize)
                 .onSuccess { data ->
-                    allItems.addAll(data.content)
+                    allItems.addAll(data.content ?: emptyList())
                     val sorted = sortItems(allItems)
                     _uiState.value = BrowseUiState.Success(
                         path = currentPath,

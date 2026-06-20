@@ -12,15 +12,15 @@ import com.xiaoya.alisttv.ui.login.LoginScreen
 import com.xiaoya.alisttv.ui.player.PlayerScreen
 import com.xiaoya.alisttv.ui.session.SessionViewModel
 import androidx.hilt.navigation.compose.hiltViewModel
-import java.net.URLDecoder
-import java.net.URLEncoder
+import android.net.Uri
 
 sealed class AListRoute(val route: String) {
     data object Login : AListRoute("login")
     data object Home : AListRoute("home")
+    data object DevLog : AListRoute("devlog")
     data object Browse : AListRoute("browse/{path}") {
         fun build(path: String): String {
-            val encoded = URLEncoder.encode(path, "UTF-8")
+            val encoded = Uri.encode(path)
             return "browse/$encoded"
         }
 
@@ -28,7 +28,7 @@ sealed class AListRoute(val route: String) {
     }
     data object Player : AListRoute("player/{path}") {
         fun build(path: String): String {
-            val encoded = URLEncoder.encode(path, "UTF-8")
+            val encoded = Uri.encode(path)
             return "player/$encoded"
         }
 
@@ -65,7 +65,16 @@ fun AListNavGraph(startDestination: String = AListRoute.Login.route) {
                     navController.navigate(AListRoute.Login.route) {
                         popUpTo(0) { inclusive = true }
                     }
+                },
+                onOpenDevLog = {
+                    navController.navigate(AListRoute.DevLog.route)
                 }
+            )
+        }
+
+        composable(AListRoute.DevLog.route) {
+            com.xiaoya.alisttv.ui.devlog.DevLogScreen(
+                onBack = { navController.popBackStack() }
             )
         }
 
@@ -74,7 +83,7 @@ fun AListNavGraph(startDestination: String = AListRoute.Login.route) {
             arguments = listOf(navArgument(AListRoute.Browse.ARG_PATH) { type = NavType.StringType })
         ) { backStackEntry ->
             val encodedPath = backStackEntry.arguments?.getString(AListRoute.Browse.ARG_PATH) ?: "/"
-            val path = URLDecoder.decode(encodedPath, "UTF-8")
+            val path = Uri.decode(encodedPath)
             BrowseScreen(
                 path = path,
                 onFolderClick = { folderPath ->
@@ -99,7 +108,7 @@ fun AListNavGraph(startDestination: String = AListRoute.Login.route) {
             arguments = listOf(navArgument(AListRoute.Player.ARG_PATH) { type = NavType.StringType })
         ) { backStackEntry ->
             val encodedPath = backStackEntry.arguments?.getString(AListRoute.Player.ARG_PATH) ?: ""
-            val path = URLDecoder.decode(encodedPath, "UTF-8")
+            val path = Uri.decode(encodedPath)
             PlayerScreen(
                 videoPath = path,
                 onBack = { navController.popBackStack() }

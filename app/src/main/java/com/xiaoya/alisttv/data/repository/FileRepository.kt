@@ -6,6 +6,8 @@ import com.xiaoya.alisttv.data.model.FileGetRequest
 import com.xiaoya.alisttv.data.model.FileInfo
 import com.xiaoya.alisttv.data.model.FileListData
 import com.xiaoya.alisttv.data.model.FileListRequest
+import com.xiaoya.alisttv.data.model.OtherRequest
+import com.xiaoya.alisttv.util.DevLog
 import javax.inject.Inject
 import javax.inject.Singleton
 
@@ -41,7 +43,8 @@ class FileRepositoryImpl @Inject constructor(
             if (!response.isSuccess) {
                 Result.failure(RuntimeException(response.message.ifBlank { "获取列表失败" }))
             } else {
-                Result.success(response.data ?: FileListData())
+                val data = response.data ?: FileListData()
+                Result.success(data.copy(content = data.content ?: emptyList()))
             }
         } catch (e: Exception) {
             Result.failure(e)
@@ -56,7 +59,7 @@ class FileRepositoryImpl @Inject constructor(
             } else {
                 val detail = response.data
                     ?: return Result.failure(RuntimeException("文件详情为空"))
-                Result.success(detail)
+                Result.success(detail.copy(related = detail.related ?: emptyList()))
             }
         } catch (e: Exception) {
             Result.failure(e)
@@ -64,7 +67,35 @@ class FileRepositoryImpl @Inject constructor(
     }
 
     override suspend fun getVideoUrl(path: String): Result<String> {
-        return getFileDetail(path).map { it.raw_url }
+        // 优先尝试 HLS (fs/other video_preview)，拿不到再 fallback 到 raw_url
+        try {
+            val previewResponse = api.fsOther(OtherRequest(path = path))
+            if (previewResponse.isSuccess) {
+                val taskList = previewResponse.data
+                    ?.video_preview_play_info
+                    ?.live_transcoding_task_list
+                    ?: emptyList()
+                val finished = taskList.filter { it.status == "finished" && it.url.isNotBlank() }
+                android.util.Log.d("AListPlayer", "fs/other tasks=" + taskList.size + " finished=" + finished.size)
+                DevLog.add("Repo", "fs/other tasks=${taskList.size} finished=${finished.size}")
+                val m3u8Url = finished
+                    .maxByOrNull { it.template_height }
+                    ?.url
+                if (!m3u8Url.isNullOrBlank()) {
+                    android.util.Log.d("AListPlayer", "HLS url picked: " + m3u8Url.take(120))
+                    DevLog.add("Repo", "use HLS ${m3u8Url.take(120)}")
+                    return Result.success(m3u8Url)
+                }
+            }
+        } catch (e: Exception) {
+            android.util.Log.d("AListPlayer", "fs/other exception: ${e.message}")
+            DevLog.add("Repo", "fs/other exception: ${e.message}")
+        }
+        return getFileDetail(path).map {
+            android.util.Log.d("AListPlayer", "raw_url picked len=${it.raw_url.length}")
+            DevLog.add("Repo", "fallback raw_url len=${it.raw_url.length}")
+            it.raw_url
+        }
     }
 }
 

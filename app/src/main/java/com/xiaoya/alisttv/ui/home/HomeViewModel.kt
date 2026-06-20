@@ -36,7 +36,7 @@ class HomeViewModel @Inject constructor(
             fileRepository.listFiles("/")
                 .onSuccess { data ->
                     // 只显示目录
-                    val folders = data.content.filter { it.isDirectory }
+                    val folders = (data.content ?: emptyList()).filter { it.isDirectory }
                     _uiState.value = HomeUiState.Success(folders)
                 }
                 .onFailure { e ->

@@ -114,12 +114,16 @@ fun BrowseScreen(
                             if (item.isDirectory) {
                                 FolderCard(
                                     name = item.name,
-                                    onClick = { onFolderClick(viewModel.joinChild(item.name)) }
+                                    onClick = {
+                                        onFolderClick(item.path ?: viewModel.joinChild(item.name))
+                                    }
                                 )
                             } else {
                                 VideoCard(
                                     file = item,
-                                    onClick = { onVideoClick(viewModel.joinChild(item.name)) }
+                                    onClick = {
+                                        onVideoClick(item.path ?: viewModel.joinChild(item.name))
+                                    }
                                 )
                             }
                         }

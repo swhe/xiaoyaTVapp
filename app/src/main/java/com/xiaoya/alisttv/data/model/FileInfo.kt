@@ -16,7 +16,8 @@ data class FileInfo(
     val sign: String = "",
     val thumb: String = "",
     val type: Int = 0,
-    val created: String? = null
+    val created: String? = null,
+    val path: String? = null
 ) {
     val isDirectory: Boolean get() = is_dir || type == 1
     val isVideo: Boolean get() = type == 2

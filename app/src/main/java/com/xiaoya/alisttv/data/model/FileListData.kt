@@ -7,7 +7,7 @@ import kotlinx.serialization.Serializable
  */
 @Serializable
 data class FileListData(
-    val content: List<FileInfo> = emptyList(),
+    val content: List<FileInfo>? = emptyList(),
     val total: Int = 0,
     val readme: String = "",
     val write: Boolean = false,

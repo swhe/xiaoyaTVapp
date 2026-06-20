@@ -21,5 +21,5 @@ data class FileDetail(
     val type: Int = 0,
     val raw_url: String = "",
     val provider: String = "",
-    val related: List<FileInfo> = emptyList()
+    val related: List<FileInfo>? = emptyList()
 )
