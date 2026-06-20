@@ -26,6 +26,7 @@ import androidx.lifecycle.ViewModel
 import androidx.tv.material3.Button
 import androidx.tv.material3.Icon
 import androidx.tv.material3.Text
+import com.xiaoya.alisttv.BuildConfig
 import com.xiaoya.alisttv.util.DevLog
 
 @Composable
@@ -38,6 +39,16 @@ fun DevLogScreen(onBack: () -> Unit) {
             .background(Color(0xFF0F0F12))
             .padding(24.dp)
     ) {
+        Text(
+            text = "开发者日志  v${BuildConfig.VERSION_NAME}",
+            color = Color.White,
+            fontSize = 24.sp,
+            fontWeight = androidx.compose.ui.text.font.FontWeight.SemiBold,
+            modifier = Modifier
+                .fillMaxWidth()
+                .padding(bottom = 16.dp),
+            textAlign = androidx.compose.ui.text.style.TextAlign.Center
+        )
         Row(modifier = Modifier.fillMaxWidth()) {
             Button(onClick = onBack) {
                 Icon(Icons.Default.ArrowBack, contentDescription = null)
@@ -51,9 +62,9 @@ fun DevLogScreen(onBack: () -> Unit) {
         }
         androidx.compose.foundation.layout.Spacer(modifier = Modifier.padding(8.dp))
         Text(
-            text = "开发者日志 (最近 ${lines.size} 条)",
-            color = Color.White,
-            fontSize = 20.sp,
+            text = "最近 ${lines.size} 条",
+            color = Color(0x99FFFFFF),
+            fontSize = 14.sp,
             modifier = Modifier.padding(8.dp)
         )
         LazyColumn(
