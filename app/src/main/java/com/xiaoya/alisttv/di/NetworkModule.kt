@@ -2,6 +2,7 @@ package com.xiaoya.alisttv.di
 
 import com.xiaoya.alisttv.data.api.AListApi
 import com.xiaoya.alisttv.data.api.AuthInterceptor
+import com.xiaoya.alisttv.data.api.BaseUrlInterceptor
 import com.xiaoya.alisttv.data.local.TokenStorage
 import retrofit2.converter.kotlinx.serialization.asConverterFactory
 import dagger.Module
@@ -31,11 +32,15 @@ object NetworkModule {
 
     @Provides
     @Singleton
-    fun provideOkHttpClient(authInterceptor: AuthInterceptor): OkHttpClient {
+    fun provideOkHttpClient(
+        authInterceptor: AuthInterceptor,
+        baseUrlInterceptor: BaseUrlInterceptor
+    ): OkHttpClient {
         val logging = HttpLoggingInterceptor().apply {
             level = HttpLoggingInterceptor.Level.BASIC
         }
         return OkHttpClient.Builder()
+            .addInterceptor(baseUrlInterceptor)
             .addInterceptor(authInterceptor)
             .addInterceptor(logging)
             .connectTimeout(30, TimeUnit.SECONDS)
